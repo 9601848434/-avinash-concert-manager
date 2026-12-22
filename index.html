@@ -17,6 +17,15 @@ h1{font-size:25px;margin:7px 0 3px}.sub{color:#c5cfdb;font-size:13px}
 button,.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--navy);color:white;font-weight:650;font-size:14px}
 button.gold{background:var(--gold);color:#241b0d}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}
 .card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+  .event-card{padding:0;overflow:hidden}
+.event-card summary{list-style:none;cursor:pointer;padding:16px;position:relative}
+.event-card summary::-webkit-details-marker{display:none}
+.event-date{font-size:25px;font-weight:850;letter-spacing:-.6px;color:var(--navy);margin-bottom:5px}
+.event-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.event-arrow{font-size:20px;color:var(--muted);transition:transform .2s}
+.event-card[open] .event-arrow{transform:rotate(180deg)}
+.event-details{padding:0 16px 16px;border-top:1px solid var(--line)}
+.event-details p{font-size:13px;line-height:1.7;margin:10px 0;color:var(--ink)}
 .eventtop{display:flex;justify-content:space-between;gap:12px}.eventname{font-weight:750;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
 .money{font-weight:750;font-size:15px;margin-top:10px}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#fff3d9;color:#8a5b0b;height:max-content;white-space:nowrap}.pill.paid{background:#e5f5ec;color:var(--green)}.pill.partial{background:#fff3d9;color:#8a5b0b}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
@@ -93,7 +102,53 @@ function persist(){localStorage.setItem(KEY,JSON.stringify(events));render()}
 function paid(e){return Math.min(Number(e.fee)||0,Number(e.advance)||0)}
 function remaining(e){return Math.max(0,(Number(e.fee)||0)-paid(e))}
 function status(e){return remaining(e)===0&&Number(e.fee)>0?'Paid':paid(e)>0?'Partial':'Pending'}
-function card(e){let s=status(e);return `<div class="card"><div class="eventtop"><div><div class="eventname">${esc(e.name)}</div><div class="meta">${esc(e.date)}${e.time?' · '+esc(e.time):''}<br>${esc([e.venue,e.city].filter(Boolean).join(', '))}<br>${e.organizer?'Organizer: '+esc(e.organizer):''}</div></div><span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span></div><div class="money">${money(e.fee)} <span class="meta">fee</span> · ${money(remaining(e))} <span class="meta">due</span></div><div class="buttonrow" style="margin-top:12px"><button onclick="editEvent('${e.id}')">Edit</button><button onclick="addPayment('${e.id}')">Record payment</button><button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button></div></div>`}
+function card(e){
+let s=status(e);
+let dateText=e.date?new Date(e.date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Date not set';
+
+return `
+<details class="card event-card">
+<summary>
+<div class="event-summary">
+<div style="flex:1;min-width:0">
+<div class="event-date">${esc(dateText)}</div>
+<div class="eventname">${esc(e.name)}</div>
+<div class="meta">${esc([e.venue,e.city].filter(Boolean).join(', '))}</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span>
+<span class="event-arrow">⌄</span>
+</div>
+</div>
+</summary>
+
+<div class="event-details">
+<p>
+<strong>Event:</strong> ${esc(e.name)}<br>
+<strong>Date:</strong> ${esc(dateText)}<br>
+<strong>Time:</strong> ${esc(e.time||'Not added')}<br>
+<strong>Venue:</strong> ${esc(e.venue||'Not added')}<br>
+<strong>City:</strong> ${esc(e.city||'Not added')}<br>
+<strong>Organizer:</strong> ${esc(e.organizer||'Not added')}<br>
+<strong>Phone:</strong> ${esc(e.phone||'Not added')}
+</p>
+
+<p>
+<strong>Total Fee:</strong> ${money(e.fee)}<br>
+<strong>Received:</strong> ${money(paid(e))}<br>
+<strong>Pending:</strong> ${money(remaining(e))}
+</p>
+
+${e.notes?`<p><strong>Notes:</strong><br>${esc(e.notes)}</p>`:''}
+
+<div class="buttonrow" style="margin-top:12px">
+<button onclick="editEvent('${e.id}')">Edit</button>
+<button onclick="addPayment('${e.id}')">Record payment</button>
+<button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button>
+</div>
+</div>
+</details>`;
+}</div><div class="meta">${esc(e.date)}${e.time?' · '+esc(e.time):''}<br>${esc([e.venue,e.city].filter(Boolean).join(', '))}<br>${e.organizer?'Organizer: '+esc(e.organizer):''}</div></div><span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span></div><div class="money">${money(e.fee)} <span class="meta">fee</span> · ${money(remaining(e))} <span class="meta">due</span></div><div class="buttonrow" style="margin-top:12px"><button onclick="editEvent('${e.id}')">Edit</button><button onclick="addPayment('${e.id}')">Record payment</button><button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button></div></div>`}
 function render(){let now=new Date().toISOString().slice(0,10), sorted=[...events].sort((a,b)=>a.date.localeCompare(b.date));$('upcoming').textContent=events.filter(e=>e.date>=now).length;$('fees').textContent=money(events.reduce((s,e)=>s+(+e.fee||0),0));$('received').textContent=money(events.reduce((s,e)=>s+paid(e),0));$('pending').textContent=money(events.reduce((s,e)=>s+remaining(e),0));let next=sorted.filter(e=>e.date>=now).slice(0,4);$('nextList').innerHTML=next.length?next.map(card).join(''):'<div class="empty">No upcoming concerts yet.<br>Add your first booking.</div>';renderList();$('paymentList').innerHTML=sorted.length?sorted.map(e=>`<div class="card"><b>${esc(e.name)}</b><div class="meta">${esc(e.date)} · ${esc(e.city)}</div><div class="money">Fee ${money(e.fee)} · Received ${money(paid(e))} · Due ${money(remaining(e))}</div><button style="margin-top:10px" onclick="addPayment('${e.id}')">Record payment</button></div>`).join(''):'<div class="empty">No payment records yet.</div>'}
 function renderList(){if(!$('allList'))return;let q=($('search')?.value||'').toLowerCase(),a=[...events].sort((x,y)=>y.date.localeCompare(x.date)).filter(e=>[e.name,e.city,e.organizer,e.venue].join(' ').toLowerCase().includes(q));$('allList').innerHTML=a.length?a.map(card).join(''):'<div class="empty">No matching concerts.</div>'}
 function showTab(t){['dashboard','concerts','payments','settings','editor'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='editor')render()}
