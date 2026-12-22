@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>Avinash Concert Manager</title>
+<style>
+:root{--bg:#f4f6fa;--ink:#152238;--muted:#718096;--navy:#101b2d;--gold:#d7ad63;--line:#e7ebf1;--green:#18794e;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
+header{background:linear-gradient(135deg,#101b2d,#233b59);color:white;padding:25px 20px 24px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:1.6px;color:#d8c39e;text-transform:uppercase;font-weight:700}
+h1{font-size:25px;margin:7px 0 3px}.sub{color:#c5cfdb;font-size:13px}
+.wrap{padding:16px;max-width:720px;margin:auto}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
+.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #182b4610}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:6px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.sectionhead h2{font-size:17px;margin:0}
+button,.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--navy);color:white;font-weight:650;font-size:14px}
+button.gold{background:var(--gold);color:#241b0d}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.eventtop{display:flex;justify-content:space-between;gap:12px}.eventname{font-weight:750;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.money{font-weight:750;font-size:15px;margin-top:10px}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#fff3d9;color:#8a5b0b;height:max-content;white-space:nowrap}.pill.paid{background:#e5f5ec;color:var(--green)}.pill.partial{background:#fff3d9;color:#8a5b0b}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:#65738a;padding:8px 10px;font-size:12px}nav button.active{color:#14243b;background:#edf1f6}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9e0e9;border-radius:11px;background:white;font:15px inherit;color:var(--ink);margin:5px 0 12px}
+label{font-size:12px;font-weight:700;color:#526176}textarea{min-height:65px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
+.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted);background:white;border-radius:16px;border:1px dashed #cbd4df}
+footer{color:#8591a2;font-size:11px;text-align:center;padding:20px}
+a{color:#345d8d}
+</style></head>
+<body>
+<header><div class="brand">Personal artist desk</div><h1>Avinash Concert Manager</h1><div class="sub">Concerts · Bookings · Payments</div></header>
+<main class="wrap">
+<section id="dashboard">
+<div class="stats">
+<div class="stat"><small>Upcoming concerts</small><strong id="upcoming">0</strong></div>
+<div class="stat"><small>Total fees booked</small><strong id="fees">₹0</strong></div>
+<div class="stat"><small>Received</small><strong id="received">₹0</strong></div>
+<div class="stat"><small>Pending balance</small><strong id="pending">₹0</strong></div>
+</div>
+<div class="sectionhead"><h2>Next concerts</h2><button class="gold" onclick="showForm()">＋ Add concert</button></div>
+<div id="nextList"></div>
+</section>
+<section id="concerts" class="hidden">
+<div class="sectionhead"><h2>All concerts</h2><button class="gold" onclick="showForm()">＋ Add concert</button></div>
+<input id="search" placeholder="Search event, city or organizer" oninput="renderList()">
+<div id="allList"></div>
+</section>
+<section id="payments" class="hidden">
+<div class="sectionhead"><h2>Payment overview</h2></div>
+<div id="paymentList"></div>
+</section>
+<section id="settings" class="hidden">
+<div class="sectionhead"><h2>Backup & privacy</h2></div>
+<div class="card"><b>Your records stay on this iPhone/browser</b><p class="meta">No account or cloud database is used. Export a backup regularly. If Safari website data is cleared, the app is removed, or the device is lost, records may be lost unless you have a backup.</p>
+<div class="buttonrow"><button onclick="backup()">Export backup</button><button onclick="document.getElementById('restoreFile').click()">Import backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div></div>
+<div class="card"><b>Delete all concert data</b><p class="meta">This cannot be undone. Export a backup first if needed.</p><button style="background:#a83c3c" onclick="clearAll()">Delete all data</button></div>
+</section>
+<section id="editor" class="hidden">
+<div class="sectionhead"><h2 id="formTitle">Add concert</h2><button onclick="showTab('concerts')">Cancel</button></div>
+<div class="card">
+<form id="eventForm" onsubmit="saveEvent(event)">
+<input type="hidden" id="eventId">
+<label>Event / concert name</label><input id="name" required placeholder="e.g. Musical Night">
+<div class="formgrid">
+<div><label>Date</label><input id="date" type="date" required></div>
+<div><label>Time</label><input id="time" type="time"></div>
+<div><label>Venue</label><input id="venue" placeholder="Hotel / resort"></div>
+<div><label>City</label><input id="city" placeholder="Bhuj"></div>
+<div class="full"><label>Organizer name</label><input id="organizer" placeholder="Organizer"></div>
+<div><label>Organizer phone</label><input id="phone" type="tel" placeholder="Phone number"></div>
+<div><label>Total agreed fee (₹)</label><input id="fee" type="number" min="0" step="1" value="0"></div>
+<div><label>Advance received (₹)</label><input id="advance" type="number" min="0" step="1" value="0"></div>
+<div><label>Payment status</label><select id="status"><option value="Pending">Pending</option><option value="Partial">Partially paid</option><option value="Paid">Paid</option></select></div>
+<div class="full"><label>Notes</label><textarea id="notes" placeholder="Special requests, set list, travel details..."></textarea></div>
+</div><button type="submit" class="gold" style="width:100%">Save concert</button>
+</form></div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>Home</button>
+<button data-tab="concerts" onclick="showTab('concerts')">♫<br>Concerts</button>
+<button data-tab="payments" onclick="showTab('payments')">₹<br>Payments</button>
+<button data-tab="settings" onclick="showTab('settings')">⚙<br>Backup</button>
+</nav>
+<footer>Avinash Concert Manager · Private device storage</footer>
+<script>
+const KEY='avinashConcertManager_v1';let events=[];
+try{events=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){events=[]}
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(events));render()}
+function paid(e){return Math.min(Number(e.fee)||0,Number(e.advance)||0)}
+function remaining(e){return Math.max(0,(Number(e.fee)||0)-paid(e))}
+function status(e){return remaining(e)===0&&Number(e.fee)>0?'Paid':paid(e)>0?'Partial':'Pending'}
+function card(e){let s=status(e);return `<div class="card"><div class="eventtop"><div><div class="eventname">${esc(e.name)}</div><div class="meta">${esc(e.date)}${e.time?' · '+esc(e.time):''}<br>${esc([e.venue,e.city].filter(Boolean).join(', '))}<br>${e.organizer?'Organizer: '+esc(e.organizer):''}</div></div><span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span></div><div class="money">${money(e.fee)} <span class="meta">fee</span> · ${money(remaining(e))} <span class="meta">due</span></div><div class="buttonrow" style="margin-top:12px"><button onclick="editEvent('${e.id}')">Edit</button><button onclick="addPayment('${e.id}')">Record payment</button><button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button></div></div>`}
+function render(){let now=new Date().toISOString().slice(0,10), sorted=[...events].sort((a,b)=>a.date.localeCompare(b.date));$('upcoming').textContent=events.filter(e=>e.date>=now).length;$('fees').textContent=money(events.reduce((s,e)=>s+(+e.fee||0),0));$('received').textContent=money(events.reduce((s,e)=>s+paid(e),0));$('pending').textContent=money(events.reduce((s,e)=>s+remaining(e),0));let next=sorted.filter(e=>e.date>=now).slice(0,4);$('nextList').innerHTML=next.length?next.map(card).join(''):'<div class="empty">No upcoming concerts yet.<br>Add your first booking.</div>';renderList();$('paymentList').innerHTML=sorted.length?sorted.map(e=>`<div class="card"><b>${esc(e.name)}</b><div class="meta">${esc(e.date)} · ${esc(e.city)}</div><div class="money">Fee ${money(e.fee)} · Received ${money(paid(e))} · Due ${money(remaining(e))}</div><button style="margin-top:10px" onclick="addPayment('${e.id}')">Record payment</button></div>`).join(''):'<div class="empty">No payment records yet.</div>'}
+function renderList(){if(!$('allList'))return;let q=($('search')?.value||'').toLowerCase(),a=[...events].sort((x,y)=>y.date.localeCompare(x.date)).filter(e=>[e.name,e.city,e.organizer,e.venue].join(' ').toLowerCase().includes(q));$('allList').innerHTML=a.length?a.map(card).join(''):'<div class="empty">No matching concerts.</div>'}
+function showTab(t){['dashboard','concerts','payments','settings','editor'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='editor')render()}
+function showForm(){ $('eventForm').reset();$('eventId').value='';$('fee').value='0';$('advance').value='0';$('formTitle').textContent='Add concert';showTab('editor')}
+function saveEvent(ev){ev.preventDefault();let id=$('eventId').value||crypto.randomUUID(),fee=+$('fee').value||0,advance=+$('advance').value||0;if(advance>fee){if(!confirm('Advance is greater than the agreed fee. Save anyway?'))return}let old=events.find(e=>e.id===id);let item={id,name:$('name').value.trim(),date:$('date').value,time:$('time').value,venue:$('venue').value.trim(),city:$('city').value.trim(),organizer:$('organizer').value.trim(),phone:$('phone').value.trim(),fee,advance,status:$('status').value,notes:$('notes').value.trim()};if(old)events=events.map(e=>e.id===id?item:e);else events.push(item);persist();showTab('concerts')}
+function editEvent(id){let e=events.find(x=>x.id===id);if(!e)return;showForm();$('formTitle').textContent='Edit concert';Object.keys(e).forEach(k=>{if($(k))$(k).value=e[k]??''})}
+function addPayment(id){let e=events.find(x=>x.id===id);if(!e)return;let val=prompt(`Payment received now for ${e.name} (₹):`);if(val===null)return;let n=Number(val);if(!Number.isFinite(n)||n<=0){alert('Enter a valid amount.');return}e.advance=(+e.advance||0)+n;persist();alert('Payment saved. Total received: '+money(e.advance));}
+function removeEvent(id){if(confirm('Delete this concert and its payment details?')){events=events.filter(e=>e.id!==id);persist()}}
+function backup(){let blob=new Blob([JSON.stringify({app:'Avinash Concert Manager',version:1,exportedAt:new Date().toISOString(),events},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='avinash-concert-backup.json';a.click();URL.revokeObjectURL(url)}
+function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result),list=Array.isArray(d)?d:d.events;if(!Array.isArray(list))throw 0;if(confirm('Replace current records with '+list.length+' backup records?')){events=list;persist();alert('Backup restored.')}}catch(e){alert('This backup file is not valid.')}ev.target.value=''};r.readAsText(f)}
+function clearAll(){if(confirm('Permanently delete every concert record?')){events=[];persist()}}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
