@@ -1,165 +1,121 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b2d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Avinash Concert Manager</title>
 <style>
-:root{--bg:#f4f6fa;--ink:#152238;--muted:#718096;--navy:#101b2d;--gold:#d7ad63;--line:#e7ebf1;--green:#18794e;--red:#b54747}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:86px}
-header{background:linear-gradient(135deg,#101b2d,#233b59);color:white;padding:25px 20px 24px;border-radius:0 0 24px 24px}
-.brand{font-size:12px;letter-spacing:1.6px;color:#d8c39e;text-transform:uppercase;font-weight:700}
-h1{font-size:25px;margin:7px 0 3px}.sub{color:#c5cfdb;font-size:13px}
-.wrap{padding:16px;max-width:720px;margin:auto}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-2px}
-.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #182b4610}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:22px;margin-top:6px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}.sectionhead h2{font-size:17px;margin:0}
-button,.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--navy);color:white;font-weight:650;font-size:14px}
-button.gold{background:var(--gold);color:#241b0d}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
-  .event-card{padding:0;overflow:hidden}
-.event-card summary{list-style:none;cursor:pointer;padding:16px;position:relative}
-.event-card summary::-webkit-details-marker{display:none}
-.event-date{font-size:25px;font-weight:850;letter-spacing:-.6px;color:var(--navy);margin-bottom:5px}
-.event-summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.event-arrow{font-size:20px;color:var(--muted);transition:transform .2s}
-.event-card[open] .event-arrow{transform:rotate(180deg)}
-.event-details{padding:0 16px 16px;border-top:1px solid var(--line)}
-.event-details p{font-size:13px;line-height:1.7;margin:10px 0;color:var(--ink)}
-.eventtop{display:flex;justify-content:space-between;gap:12px}.eventname{font-weight:750;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
-.money{font-weight:750;font-size:15px;margin-top:10px}.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:#fff3d9;color:#8a5b0b;height:max-content;white-space:nowrap}.pill.paid{background:#e5f5ec;color:var(--green)}.pill.partial{background:#fff3d9;color:#8a5b0b}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
-nav button{background:transparent;color:#65738a;padding:8px 10px;font-size:12px}nav button.active{color:#14243b;background:#edf1f6}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d9e0e9;border-radius:11px;background:white;font:15px inherit;color:var(--ink);margin:5px 0 12px}
-label{font-size:12px;font-weight:700;color:#526176}textarea{min-height:65px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.full{grid-column:1/-1}
-.hidden{display:none!important}.empty{text-align:center;padding:28px;color:var(--muted);background:white;border-radius:16px;border:1px dashed #cbd4df}
-footer{color:#8591a2;font-size:11px;text-align:center;padding:20px}
-a{color:#345d8d}
-</style></head>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#758096;--line:#e7ebf2;--navy:#101b2d;--blue:#315efb;--green:#16865b;--red:#d94b57;--amber:#a96808;--shadow:0 8px 24px #15233b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-size:12px;letter-spacing:1.7px;color:#aebbd0;font-weight:700}.top h1{font-size:24px;margin:7px 0 3px}.top p{margin:0;color:#b9c5d8;font-size:13px}.wrap{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-2px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px;overflow-wrap:anywhere}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted)}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:700}.primary{background:var(--blue);color:#fff}.soft{background:#edf1ff;color:#294bd0}.danger{background:#fff0f0;color:var(--red)}.ghost{background:#f2f4f8;color:#344057}.smallbtn{padding:8px 10px;font-size:12px}.concert{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}.concert-head{width:100%;display:flex;align-items:center;gap:13px;padding:14px;background:none;border:0;text-align:left;color:inherit}.datebox{background:#eef2ff;color:#294bd0;border-radius:12px;min-width:58px;padding:8px 5px;text-align:center}.datebox b{display:block;font-size:19px;line-height:1.1}.datebox span{font-size:10px;font-weight:800;letter-spacing:.5px}.eventtitle{font-weight:800;font-size:15px;line-height:1.3}.subline{font-size:12px;color:var(--muted);margin-top:4px}.chev{margin-left:auto;color:#8290a5;font-size:20px}.details{border-top:1px solid var(--line);padding:13px 14px 15px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.detail strong{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}.moneyrow{display:flex;justify-content:space-between;gap:10px;padding:12px;background:#f6f8fc;border-radius:12px;margin:12px 0;font-size:13px}.moneyrow b{display:block;margin-top:3px}.actions{display:flex;flex-wrap:wrap;gap:8px}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;background:#eaf7f0;color:var(--green)}.pill.pending{background:#fff4df;color:var(--amber)}.pill.cancelled{background:#fff0f0;color:var(--red)}.empty{background:#fff;border:1px dashed #cbd3e0;border-radius:16px;text-align:center;padding:28px 16px;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.search{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff;margin-bottom:12px;outline:none}.search:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.tab{border:0;background:none;color:#8590a2;font-size:10px;padding:5px 1px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{color:var(--blue);font-weight:800}.page{display:none}.page.active{display:block}.formcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe4ed;border-radius:10px;padding:11px;background:#fff;outline:none;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formactions{display:flex;gap:9px;margin-top:8px}.formactions button{flex:1}.payitem{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.payitem:last-child{border-bottom:0}.note{background:#fff8e8;border-radius:12px;padding:11px;font-size:12px;color:#79510e;margin:12px 0}.hidden{display:none!important}.page-title{font-size:20px;margin:6px 0 14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar>*{flex:1}.totalbox{background:#101b2d;color:white;border-radius:16px;padding:17px;margin-bottom:12px}.totalbox small{color:#b9c5d8}.totalbox strong{display:block;font-size:25px;margin-top:5px}.footer-note{text-align:center;color:#9aa3b2;font-size:10px;margin:20px 0}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.wrap{padding:22px}.top{padding-left:max(22px,calc((100vw - 716px)/2));padding-right:max(22px,calc((100vw - 716px)/2))}}
+</style>
+</head>
 <body>
-<header><div class="brand">Personal artist desk</div><h1>Avinash Concert Manager</h1><div class="sub">Concerts · Bookings · Payments</div></header>
+<header class="top"><div class="topline"><div class="brand">PERSONAL SHOW & PAYMENT TRACKER</div><span style="font-size:20px">♪</span></div><h1>Avinash Concert Manager</h1><p>Keep every show, payment and earning in one place.</p></header>
 <main class="wrap">
-<section id="dashboard">
-<div class="stats">
-<div class="stat"><small>Upcoming concerts</small><strong id="upcoming">0</strong></div>
-<div class="stat"><small>Total fees booked</small><strong id="fees">₹0</strong></div>
-<div class="stat"><small>Received</small><strong id="received">₹0</strong></div>
-<div class="stat"><small>Pending balance</small><strong id="pending">₹0</strong></div>
-</div>
-<div class="sectionhead"><h2>Next concerts</h2><button class="gold" onclick="showForm()">＋ Add concert</button></div>
-<div id="nextList"></div>
+<section id="home" class="page active">
+ <div class="stats">
+  <div class="stat"><small>Total concerts</small><strong id="sConcerts">0</strong></div>
+  <div class="stat"><small>Total fees</small><strong id="sFees">₹0</strong></div>
+  <div class="stat"><small>Received</small><strong id="sReceived">₹0</strong></div>
+  <div class="stat"><small>Pending</small><strong id="sPending">₹0</strong></div>
+ </div>
+ <div class="sectionhead"><h2>Upcoming & recent concerts</h2><button class="btn primary smallbtn" onclick="newConcert()">＋ Add concert</button></div>
+ <div id="homeList"></div>
 </section>
-<section id="concerts" class="hidden">
-<div class="sectionhead"><h2>All concerts</h2><button class="gold" onclick="showForm()">＋ Add concert</button></div>
-<input id="search" placeholder="Search event, city or organizer" oninput="renderList()">
-<div id="allList"></div>
+<section id="concerts" class="page">
+ <h2 class="page-title">All Concerts</h2>
+ <button class="btn primary" style="width:100%;margin-bottom:12px" onclick="newConcert()">＋ Add new concert</button>
+ <input class="search" id="searchBox" placeholder="Search event, date, city or organizer…" oninput="renderConcerts()">
+ <div id="allList"></div>
 </section>
-<section id="payments" class="hidden">
-<div class="sectionhead"><h2>Payment overview</h2></div>
-<div id="paymentList"></div>
+<section id="payments" class="page">
+ <h2 class="page-title">Payments</h2>
+ <div class="note">Add every advance or later payment inside a concert. Pending balance is calculated automatically.</div>
+ <div id="paymentList"></div>
 </section>
-<section id="settings" class="hidden">
-<div class="sectionhead"><h2>Backup & privacy</h2></div>
-<div class="card"><b>Your records stay on this iPhone/browser</b><p class="meta">No account or cloud database is used. Export a backup regularly. If Safari website data is cleared, the app is removed, or the device is lost, records may be lost unless you have a backup.</p>
-<div class="buttonrow"><button onclick="backup()">Export backup</button><button onclick="document.getElementById('restoreFile').click()">Import backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div></div>
-<div class="card"><b>Delete all concert data</b><p class="meta">This cannot be undone. Export a backup first if needed.</p><button style="background:#a83c3c" onclick="clearAll()">Delete all data</button></div>
+<section id="earnings" class="page">
+ <h2 class="page-title">Earnings</h2>
+ <div class="totalbox"><small>All-time received</small><strong id="eReceived">₹0</strong><small id="ePending">₹0 pending</small></div>
+ <div class="sectionhead"><h2>Monthly received</h2></div><div id="monthlyList" class="formcard"></div>
 </section>
-<section id="editor" class="hidden">
-<div class="sectionhead"><h2 id="formTitle">Add concert</h2><button onclick="showTab('concerts')">Cancel</button></div>
-<div class="card">
-<form id="eventForm" onsubmit="saveEvent(event)">
-<input type="hidden" id="eventId">
-<label>Event / concert name</label><input id="name" required placeholder="e.g. Musical Night">
-<div class="formgrid">
-<div><label>Date</label><input id="date" type="date" required></div>
-<div><label>Time</label><input id="time" type="time"></div>
-<div><label>Venue</label><input id="venue" placeholder="Hotel / resort"></div>
-<div><label>City</label><input id="city" placeholder="Bhuj"></div>
-<div class="full"><label>Organizer name</label><input id="organizer" placeholder="Organizer"></div>
-<div><label>Organizer phone</label><input id="phone" type="tel" placeholder="Phone number"></div>
-<div><label>Total agreed fee (₹)</label><input id="fee" type="number" min="0" step="1" value="0"></div>
-<div><label>Advance received (₹)</label><input id="advance" type="number" min="0" step="1" value="0"></div>
-<div><label>Payment status</label><select id="status"><option value="Pending">Pending</option><option value="Partial">Partially paid</option><option value="Paid">Paid</option></select></div>
-<div class="full"><label>Notes</label><textarea id="notes" placeholder="Special requests, set list, travel details..."></textarea></div>
-</div><button type="submit" class="gold" style="width:100%">Save concert</button>
-</form></div>
+<section id="settings" class="page">
+ <h2 class="page-title">Backup & Restore</h2>
+ <div class="formcard">
+  <p style="font-size:13px;line-height:1.5;margin-top:0">Your concert records are saved on this device/browser. GitHub hosts the app, not your private concert data. Export a backup regularly, especially before changing phones or browser settings.</p>
+  <button class="btn primary" style="width:100%;margin:7px 0" onclick="exportBackup()">↓ Export backup file</button>
+  <label class="btn soft" style="display:block;text-align:center;margin:7px 0">↑ Restore backup file<input type="file" accept="application/json,.json" style="display:none" onchange="importBackup(event)"></label>
+  <div class="note">Restoring replaces the current concert list with the backup file. Export your current data first.</div>
+ </div>
+ <div class="sectionhead"><h2>Storage</h2></div><div class="formcard"><div id="storageInfo" class="muted" style="font-size:13px"></div><button class="btn danger smallbtn" style="margin-top:14px" onclick="clearAll()">Delete all concert data</button></div>
+</section>
+<section id="editor" class="page">
+ <h2 class="page-title" id="editorTitle">Add Concert</h2>
+ <form id="concertForm" class="formcard">
+  <input type="hidden" id="editId">
+  <div class="field"><label>Artist / performer</label><input id="artist" placeholder="Avinash Makwana"></div>
+  <div class="field"><label>Event name *</label><input id="event" required placeholder="Reception / Musical Night"></div>
+  <div class="two">
+   <div class="field"><label>Date *</label><input id="date" type="date" required></div>
+   <div class="field"><label>Time</label><input id="time" type="time"></div>
+  </div>
+  <div class="two">
+   <div class="field"><label>Venue</label><input id="venue" placeholder="Hotel / hall"></div>
+   <div class="field"><label>City</label><input id="city" placeholder="Bhuj"></div>
+  </div>
+  <div class="field"><label>Organizer / contact</label><input id="organizer" placeholder="Name and phone"></div>
+  <div class="two">
+   <div class="field"><label>Total fees (₹) *</label><input id="fees" type="number" min="0" step="1" required placeholder="0"></div>
+   <div class="field"><label>Status</label><select id="status"><option>Confirmed</option><option>Pending</option><option>Completed</option><option>Cancelled</option></select></div>
+  </div>
+  <div class="field"><label>Notes</label><textarea id="notes" placeholder="Set list, requirements, reminders…"></textarea></div>
+  <div class="formactions"><button type="button" class="btn ghost" onclick="showPage('concerts')">Cancel</button><button class="btn primary" type="submit">Save concert</button></div>
+ </form>
 </section>
 </main>
-<nav>
-<button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>Home</button>
-<button data-tab="concerts" onclick="showTab('concerts')">♫<br>Concerts</button>
-<button data-tab="payments" onclick="showTab('payments')">₹<br>Payments</button>
-<button data-tab="settings" onclick="showTab('settings')">⚙<br>Backup</button>
+<nav class="tabs">
+ <button class="tab active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+ <button class="tab" data-page="concerts" onclick="showPage('concerts')"><span>♫</span>Concerts</button>
+ <button class="tab" data-page="payments" onclick="showPage('payments')"><span>₹</span>Payments</button>
+ <button class="tab" data-page="earnings" onclick="showPage('earnings')"><span>▥</span>Earnings</button>
+ <button class="tab" data-page="settings" onclick="showPage('settings')"><span>⚙</span>Backup</button>
 </nav>
-<footer>Avinash Concert Manager · Private device storage</footer>
 <script>
-const KEY='avinashConcertManager_v1';let events=[];
-try{events=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){events=[]}
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){localStorage.setItem(KEY,JSON.stringify(events));render()}
-function paid(e){return Math.min(Number(e.fee)||0,Number(e.advance)||0)}
-function remaining(e){return Math.max(0,(Number(e.fee)||0)-paid(e))}
-function status(e){return remaining(e)===0&&Number(e.fee)>0?'Paid':paid(e)>0?'Partial':'Pending'}
-function card(e){
-let s=status(e);
-let dateText=e.date?new Date(e.date+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Date not set';
-
-return `
-<details class="card event-card">
-<summary>
-<div class="event-summary">
-<div style="flex:1;min-width:0">
-<div class="event-date">${esc(dateText)}</div>
-<div class="eventname">${esc(e.name)}</div>
-<div class="meta">${esc([e.venue,e.city].filter(Boolean).join(', '))}</div>
-</div>
-<div style="display:flex;align-items:center;gap:8px">
-<span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span>
-<span class="event-arrow">⌄</span>
-</div>
-</div>
-</summary>
-
-<div class="event-details">
-<p>
-<strong>Event:</strong> ${esc(e.name)}<br>
-<strong>Date:</strong> ${esc(dateText)}<br>
-<strong>Time:</strong> ${esc(e.time||'Not added')}<br>
-<strong>Venue:</strong> ${esc(e.venue||'Not added')}<br>
-<strong>City:</strong> ${esc(e.city||'Not added')}<br>
-<strong>Organizer:</strong> ${esc(e.organizer||'Not added')}<br>
-<strong>Phone:</strong> ${esc(e.phone||'Not added')}
-</p>
-
-<p>
-<strong>Total Fee:</strong> ${money(e.fee)}<br>
-<strong>Received:</strong> ${money(paid(e))}<br>
-<strong>Pending:</strong> ${money(remaining(e))}
-</p>
-
-${e.notes?`<p><strong>Notes:</strong><br>${esc(e.notes)}</p>`:''}
-
-<div class="buttonrow" style="margin-top:12px">
-<button onclick="editEvent('${e.id}')">Edit</button>
-<button onclick="addPayment('${e.id}')">Record payment</button>
-<button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button>
-</div>
-</div>
-</details>`;
-}</div><div class="meta">${esc(e.date)}${e.time?' · '+esc(e.time):''}<br>${esc([e.venue,e.city].filter(Boolean).join(', '))}<br>${e.organizer?'Organizer: '+esc(e.organizer):''}</div></div><span class="pill ${s.toLowerCase()}">${s==='Partial'?'Partially paid':s}</span></div><div class="money">${money(e.fee)} <span class="meta">fee</span> · ${money(remaining(e))} <span class="meta">due</span></div><div class="buttonrow" style="margin-top:12px"><button onclick="editEvent('${e.id}')">Edit</button><button onclick="addPayment('${e.id}')">Record payment</button><button onclick="removeEvent('${e.id}')" style="background:#f2e8e8;color:#8b3030">Delete</button></div></div>`}
-function render(){let now=new Date().toISOString().slice(0,10), sorted=[...events].sort((a,b)=>a.date.localeCompare(b.date));$('upcoming').textContent=events.filter(e=>e.date>=now).length;$('fees').textContent=money(events.reduce((s,e)=>s+(+e.fee||0),0));$('received').textContent=money(events.reduce((s,e)=>s+paid(e),0));$('pending').textContent=money(events.reduce((s,e)=>s+remaining(e),0));let next=sorted.filter(e=>e.date>=now).slice(0,4);$('nextList').innerHTML=next.length?next.map(card).join(''):'<div class="empty">No upcoming concerts yet.<br>Add your first booking.</div>';renderList();$('paymentList').innerHTML=sorted.length?sorted.map(e=>`<div class="card"><b>${esc(e.name)}</b><div class="meta">${esc(e.date)} · ${esc(e.city)}</div><div class="money">Fee ${money(e.fee)} · Received ${money(paid(e))} · Due ${money(remaining(e))}</div><button style="margin-top:10px" onclick="addPayment('${e.id}')">Record payment</button></div>`).join(''):'<div class="empty">No payment records yet.</div>'}
-function renderList(){if(!$('allList'))return;let q=($('search')?.value||'').toLowerCase(),a=[...events].sort((x,y)=>y.date.localeCompare(x.date)).filter(e=>[e.name,e.city,e.organizer,e.venue].join(' ').toLowerCase().includes(q));$('allList').innerHTML=a.length?a.map(card).join(''):'<div class="empty">No matching concerts.</div>'}
-function showTab(t){['dashboard','concerts','payments','settings','editor'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t!=='editor')render()}
-function showForm(){ $('eventForm').reset();$('eventId').value='';$('fee').value='0';$('advance').value='0';$('formTitle').textContent='Add concert';showTab('editor')}
-function saveEvent(ev){ev.preventDefault();let id=$('eventId').value||crypto.randomUUID(),fee=+$('fee').value||0,advance=+$('advance').value||0;if(advance>fee){if(!confirm('Advance is greater than the agreed fee. Save anyway?'))return}let old=events.find(e=>e.id===id);let item={id,name:$('name').value.trim(),date:$('date').value,time:$('time').value,venue:$('venue').value.trim(),city:$('city').value.trim(),organizer:$('organizer').value.trim(),phone:$('phone').value.trim(),fee,advance,status:$('status').value,notes:$('notes').value.trim()};if(old)events=events.map(e=>e.id===id?item:e);else events.push(item);persist();showTab('concerts')}
-function editEvent(id){let e=events.find(x=>x.id===id);if(!e)return;showForm();$('formTitle').textContent='Edit concert';Object.keys(e).forEach(k=>{if($(k))$(k).value=e[k]??''})}
-function addPayment(id){let e=events.find(x=>x.id===id);if(!e)return;let val=prompt(`Payment received now for ${e.name} (₹):`);if(val===null)return;let n=Number(val);if(!Number.isFinite(n)||n<=0){alert('Enter a valid amount.');return}e.advance=(+e.advance||0)+n;persist();alert('Payment saved. Total received: '+money(e.advance));}
-function removeEvent(id){if(confirm('Delete this concert and its payment details?')){events=events.filter(e=>e.id!==id);persist()}}
-function backup(){let blob=new Blob([JSON.stringify({app:'Avinash Concert Manager',version:1,exportedAt:new Date().toISOString(),events},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='avinash-concert-backup.json';a.click();URL.revokeObjectURL(url)}
-function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result),list=Array.isArray(d)?d:d.events;if(!Array.isArray(list))throw 0;if(confirm('Replace current records with '+list.length+' backup records?')){events=list;persist();alert('Backup restored.')}}catch(e){alert('This backup file is not valid.')}ev.target.value=''};r.readAsText(f)}
-function clearAll(){if(confirm('Permanently delete every concert record?')){events=[];persist()}}
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+"use strict";
+const STORE_KEY="avinashConcertManager_v2";
+let concerts=loadData(),expanded=new Set();
+function loadData(){try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function saveData(){localStorage.setItem(STORE_KEY,JSON.stringify(concerts));renderAll()}
+function uid(){return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function num(v){return Math.max(0,Number(v)||0)}
+function money(v){return "₹"+num(v).toLocaleString("en-IN",{maximumFractionDigits:0})}
+function paid(c){return (c.payments||[]).reduce((s,p)=>s+num(p.amount),0)}
+function pending(c){return Math.max(0,num(c.fees)-paid(c))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateParts(d){if(!d)return{day:"--",month:"DATE",year:""};let x=new Date(d+"T12:00:00");return{day:String(x.getDate()).padStart(2,"0"),month:x.toLocaleString("en-IN",{month:"short"}).toUpperCase(),year:x.getFullYear()}}
+function dateText(d){if(!d)return "Date not set";return new Date(d+"T12:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}
+function sorted(){return [...concerts].sort((a,b)=>(a.date||"").localeCompare(b.date||""))}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===id));if(id==="editor")document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));window.scrollTo(0,0);renderAll()}
+function newConcert(){document.getElementById("concertForm").reset();document.getElementById("editId").value="";document.getElementById("artist").value="Avinash Makwana";document.getElementById("editorTitle").textContent="Add Concert";showPage("editor")}
+function editConcert(id){let c=concerts.find(x=>x.id===id);if(!c)return;document.getElementById("concertForm").reset();for(let k of ["artist","event","date","time","venue","city","organizer","fees","status","notes"])document.getElementById(k).value=c[k]??(k==="artist"?"Avinash Makwana":k==="status"?"Confirmed":"");document.getElementById("editId").value=id;document.getElementById("editorTitle").textContent="Edit Concert";showPage("editor")}
+document.getElementById("concertForm").addEventListener("submit",e=>{e.preventDefault();let id=document.getElementById("editId").value,old=concerts.find(x=>x.id===id);let c={id:id||uid(),artist:artist.value.trim(),event:event.value.trim(),date:date.value,time:time.value,venue:venue.value.trim(),city:city.value.trim(),organizer:organizer.value.trim(),fees:num(fees.value),status:status.value,notes:notes.value.trim(),payments:old?.payments||[]};if(old)concerts=concerts.map(x=>x.id===id?c:x);else concerts.push(c);saveData();showPage("concerts")});
+function toggle(id){expanded.has(id)?expanded.delete(id):expanded.add(id);renderAll()}
+function card(c){let p=dateParts(c.date),isOpen=expanded.has(c.id),bal=pending(c);let statusClass=c.status==="Cancelled"?"cancelled":bal>0?"pending":"";return `<article class="concert"><button class="concert-head" onclick="toggle('${c.id}')"><div class="datebox"><b>${p.day}</b><span>${p.month}</span><span>${p.year}</span></div><div style="min-width:0;flex:1"><div class="eventtitle">${esc(c.event||"Untitled event")}</div><div class="subline">${esc(c.city||c.venue||"Venue not added")} · ${esc(c.organizer||"No organizer")}</div></div><span class="chev">${isOpen?"⌃":"⌄"}</span></button>${isOpen?`<div class="details"><div class="detailgrid"><div class="detail"><label>Artist</label><strong>${esc(c.artist||"—")}</strong></div><div class="detail"><label>Date & time</label><strong>${dateText(c.date)} ${esc(c.time||"")}</strong></div><div class="detail"><label>Venue</label><strong>${esc(c.venue||"—")}</strong></div><div class="detail"><label>City</label><strong>${esc(c.city||"—")}</strong></div><div class="detail"><label>Organizer / contact</label><strong>${esc(c.organizer||"—")}</strong></div><div class="detail"><label>Status</label><strong><span class="pill ${statusClass}">${esc(c.status||"Confirmed")}</span></strong></div></div><div class="moneyrow"><div>Total fees<b>${money(c.fees)}</b></div><div>Received<b>${money(paid(c))}</b></div><div>Pending<b style="color:${bal?"#a96808":"#16865b"}">${money(bal)}</b></div></div>${c.notes?`<p style="font-size:13px;white-space:pre-wrap;margin:0 0 12px">${esc(c.notes)}</p>`:""}<div class="sectionhead" style="margin:8px 0"><b style="font-size:12px">Payment history</b><button class="btn soft smallbtn" onclick="addPayment('${c.id}')">＋ Add payment</button></div>${(c.payments||[]).length?(c.payments||[]).map((p,i)=>`<div class="payitem"><span>${dateText(p.date)}${p.note?" · "+esc(p.note):""}</span><b>${money(p.amount)} <button class="btn danger smallbtn" onclick="removePayment('${c.id}',${i})">×</button></b></div>`).join(""):`<div class="muted" style="font-size:12px;margin-bottom:12px">No payments recorded yet.</div>`}<div class="actions" style="margin-top:13px"><button class="btn soft smallbtn" onclick="editConcert('${c.id}')">Edit</button><button class="btn ghost smallbtn" onclick="addPayment('${c.id}')">Add payment</button><button class="btn danger smallbtn" onclick="deleteConcert('${c.id}')">Delete</button></div></div>`:""}</article>`}
+function renderList(el,items,emptyText){document.getElementById(el).innerHTML=items.length?items.map(card).join(""):`<div class="empty"><b>No concerts yet</b>${emptyText}</div>`}
+function renderConcerts(){let q=(document.getElementById("searchBox")?.value||"").toLowerCase();let items=sorted().filter(c=>[c.event,c.date,c.city,c.venue,c.organizer,c.artist].join(" ").toLowerCase().includes(q));renderList("allList",items,"Tap “Add new concert” to create your first record.")}
+function renderPayments(){let items=sorted().filter(c=>(c.payments||[]).length||pending(c)>0);document.getElementById("paymentList").innerHTML=items.length?items.map(c=>`<div class="concert" style="padding:13px 14px"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(c.event)}</b><b>${money(pending(c))} pending</b></div><div class="subline">${dateText(c.date)} · ${esc(c.city||c.venue||"")}</div><div class="payitem"><span>Total ${money(c.fees)} · Received ${money(paid(c))}</span><button class="btn soft smallbtn" onclick="toggle('${c.id}');showPage('concerts')">Details</button></div></div>`).join(""):`<div class="empty"><b>No payment records</b>Add a concert to start tracking payments.</div>`}
+function renderEarnings(){let received=concerts.reduce((s,c)=>s+paid(c),0),pend=concerts.reduce((s,c)=>s+pending(c),0);document.getElementById("eReceived").textContent=money(received);document.getElementById("ePending").textContent=money(pend)+" pending";let months={};concerts.forEach(c=>(c.payments||[]).forEach(p=>{let k=(p.date||"").slice(0,7)||"Unknown date";months[k]=(months[k]||0)+num(p.amount)}));let keys=Object.keys(months).sort().reverse();document.getElementById("monthlyList").innerHTML=keys.length?keys.map(k=>`<div class="payitem"><span>${k==="Unknown date"?k:new Date(k+"-15T12:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</span><b>${money(months[k])}</b></div>`).join(""):`<div class="muted" style="font-size:13px">Monthly earnings will appear when you add payments.</div>`}
+function renderAll(){let total=concerts.reduce((s,c)=>s+num(c.fees),0),received=concerts.reduce((s,c)=>s+paid(c),0),pend=concerts.reduce((s,c)=>s+pending(c),0);sConcerts.textContent=concerts.length;sFees.textContent=money(total);sReceived.textContent=money(received);sPending.textContent=money(pend);let now=new Date().toISOString().slice(0,10);let home=sorted().filter(c=>!c.date||c.date>=now);if(!home.length)home=sorted().slice(-5).reverse();renderList("homeList",home.slice(0,8),"Your upcoming concerts will appear here.");renderConcerts();renderPayments();renderEarnings();storageInfo.textContent=concerts.length+" concert record(s) saved in this browser on this device."}
+function addPayment(id){let c=concerts.find(x=>x.id===id);if(!c)return;let amount=prompt("Enter payment amount (₹):");if(amount===null)return;if(!amount.trim()||!Number.isFinite(Number(amount))||Number(amount)<=0){alert("Please enter a valid amount.");return}let d=prompt("Payment date (YYYY-MM-DD):",new Date().toISOString().slice(0,10));if(d===null)return;let note=prompt("Payment note (optional):","");if(note===null)note="";c.payments=c.payments||[];c.payments.push({amount:num(amount),date:d,note});expanded.add(id);saveData()}
+function removePayment(id,i){if(!confirm("Remove this payment entry?"))return;let c=concerts.find(x=>x.id===id);if(c){c.payments.splice(i,1);saveData()}}
+function deleteConcert(id){if(!confirm("Delete this concert and its payment history?"))return;concerts=concerts.filter(c=>c.id!==id);expanded.delete(id);saveData()}
+function exportBackup(){let data={app:"Avinash Concert Manager",version:2,exportedAt:new Date().toISOString(),concerts};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="avinash-concert-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href)}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result),list=Array.isArray(d)?d:d.concerts;if(!Array.isArray(list))throw Error("Invalid backup");if(!confirm("Replace the current concert list with "+list.length+" backup record(s)? Export your current data first."))return;concerts=list.map(c=>({...c,id:c.id||uid(),payments:Array.isArray(c.payments)?c.payments:[]}));saveData();alert("Backup restored successfully.");}catch(err){alert("Could not restore this file. Please select a valid Concert Manager backup.")}e.target.value=""};r.readAsText(f)}
+function clearAll(){if(!confirm("Permanently delete ALL concert records and payments from this browser? Export a backup first."))return;if(!confirm("Are you absolutely sure? This cannot be undone."))return;concerts=[];saveData()}
+renderAll();
+</script>
+</body>
+</html>
